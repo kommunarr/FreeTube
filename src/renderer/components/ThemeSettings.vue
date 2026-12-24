@@ -61,7 +61,24 @@
         :select-values="BASE_THEME_VALUES"
         :icon="['fas', 'palette']"
         @change="updateBaseTheme"
-      />
+      >
+        <template #option-preview="{ value }">
+          <span
+            v-if="value === 'system'"
+            class="themePreview systemPreview"
+            aria-hidden="true"
+          >
+            <span class="light" />
+            <span class="dark" />
+          </span>
+          <span
+            v-else
+            class="themePreview"
+            :class="value"
+            aria-hidden="true"
+          />
+        </template>
+      </FtSelect>
       <FtSelect
         :placeholder="$t('Settings.Theme Settings.Main Color Theme.Main Color Theme')"
         :value="mainColor"
@@ -71,7 +88,15 @@
         :icon="['fas', 'palette']"
         icon-color="var(--primary-color)"
         @change="updateMainColor"
-      />
+      >
+        <template #option-preview="{ value }">
+          <span
+            class="colorPreview mainColorPreview"
+            :class="'main' + value"
+            aria-hidden="true"
+          />
+        </template>
+      </FtSelect>
       <FtSelect
         :placeholder="$t('Settings.Theme Settings.Secondary Color Theme')"
         :value="secColor"
@@ -81,7 +106,15 @@
         :icon="['fas', 'palette']"
         icon-color="var(--accent-color)"
         @change="updateSecColor"
-      />
+      >
+        <template #option-preview="{ value }">
+          <span
+            class="colorPreview secondaryColorPreview"
+            :class="'sec' + value"
+            aria-hidden="true"
+          />
+        </template>
+      </FtSelect>
     </FtFlexBox>
     <FtPrompt
       v-if="showRestartPrompt"
@@ -324,3 +357,5 @@ function handleSmoothScrolling(value) {
   }
 }
 </script>
+
+<style scoped src="./ThemeSettings.css" />

@@ -1,0 +1,38 @@
+.themePreview,
+.colorPreview {
+  flex: none;
+  block-size: 1rem;
+  border-radius: 3px;
+}
+
+.themePreview {
+  inline-size: 2rem;
+  background: linear-gradient(
+    90deg,
+    var(--bg-color) 0 33.33%,
+    var(--card-bg-color) 33.33% 66.67%,
+    var(--primary-text-color) 66.67%
+  );
+}
+
+.systemPreview {
+  display: flex;
+  overflow: hidden;
+}
+
+.systemPreview > span {
+  flex: 1;
+  background-color: var(--bg-color);
+}
+
+.colorPreview {
+  inline-size: 1rem;
+}
+
+.mainColorPreview {
+  background-color: var(--primary-color);
+}
+
+.secondaryColorPreview {
+  background-color: rgb(var(--accent-color-rgb));
+}
