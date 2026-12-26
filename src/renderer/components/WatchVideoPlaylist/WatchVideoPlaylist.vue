@@ -67,7 +67,7 @@
         :class="{ isCollapsed }"
       >
         <label for="playlistProgressBar">
-          {{ currentVideoIndexOneBased }} / {{ playlistVideoCount }}
+          {{ displayedVideoIndex }} / {{ playlistVideoCount }}
         </label>
 
         <!-- eslint-disable vuejs-accessibility/mouse-events-have-key-events, vuejs-accessibility/click-events-have-key-events -->
@@ -86,7 +86,7 @@
           >
             <div
               class="playlistProgressBarFill"
-              :style="{ width: (currentVideoIndexOneBased / playlistVideoCount) * 100 + '%' }"
+              :style="{ width: (displayedVideoIndex / playlistVideoCount) * 100 + '%' }"
             />
             <div
               v-if="showProgressBarPreview"
@@ -167,7 +167,7 @@
           v-for="(item, index) in playlistItems"
           :key="item.playlistItemId || item.videoId"
           v-memo="[
-            item, index, playlistId, playlistType, reversePlaylist, shuffleEnabled, loopEnabled,
+            item, index, dragStartIndexes?.get(item) ?? index, playlistId, playlistType, reversePlaylist, shuffleEnabled, loopEnabled,
             reversePlaylist ? playlistItems.length : 0,
             currentVideoIndexZeroBased === index,
             index < currentVideoIndexZeroBased + 4 && index > currentVideoIndexZeroBased - 4,
@@ -183,7 +183,7 @@
           :playlist-reverse="reversePlaylist"
           :playlist-shuffle="shuffleEnabled"
           :playlist-loop="loopEnabled"
-          :video-index="index"
+          :video-index="dragStartIndexes?.get(item) ?? index"
           :is-current-video="currentVideoIndexZeroBased === index"
           appearance="watchPlaylistItem"
           :data-index="index"
@@ -364,8 +364,14 @@ const {
     saveOrder(items)
     announceMove(item, position)
   },
-  onDraggingChange: dragging => emit('dragging-change', dragging)
+  onDraggingChange(dragging) {
+    dragStartIndexes.value = dragging ? new Map(playlistItems.value.map((item, index) => [item, index])) : null
+    emit('dragging-change', dragging)
+  }
 })
+
+const dragStartIndexes = shallowRef(null)
+const displayedVideoIndex = computed(previous => draggedItem.value ? previous : currentVideoIndexOneBased.value)
 
 const previewTransformXPercentage = computed(() => {
   // Breakpoint for single-column-template
