@@ -25,7 +25,7 @@
     <select
       :id="id"
       :key="selectKey"
-      v-observe-visibility="usesOptionPreviews ? observeVisibilityOptions : false"
+      ref="select"
       :aria-describedby="describeById"
       class="select-text"
       :class="{ disabled, 'with-option-preview': $slots['option-preview'] }"
@@ -67,8 +67,7 @@
 
 <script setup>
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { ref, useId, useSlots } from 'vue'
-import { ObserveVisibility as vObserveVisibility } from 'vue-observe-visibility'
+import { onBeforeUnmount, onMounted, ref, useId, useSlots, useTemplateRef } from 'vue'
 
 import FtTooltip from '../FtTooltip/FtTooltip.vue'
 
@@ -121,16 +120,20 @@ const id = useId()
 
 const usesOptionPreviews = !!useSlots()['option-preview'] && CSS.supports('appearance', 'base-select') && CSS.supports('selector(::picker(select))')
 const selectKey = ref(0)
-const observeVisibilityOptions = {
-  callback: (isVisible, entry) => {
-    if (!isVisible && entry.target.matches(':open')) {
-      // remount the select because the browser has no API to close its dropdown
+
+if (usesOptionPreviews) {
+  const select = useTemplateRef('select')
+
+  function closePicker() {
+    if (select.value.matches(':open')) {
+      // Remount the select because the browser has no API to close its dropdown
       selectKey.value++
     }
-  },
-  intersection: {
-    rootMargin: '-60px 0px 0px 0px'
   }
+
+  // Match classic selects by closing on page scroll before the control moves offscreen
+  onMounted(() => window.addEventListener('scroll', closePicker))
+  onBeforeUnmount(() => window.removeEventListener('scroll', closePicker))
 }
 
 /**
