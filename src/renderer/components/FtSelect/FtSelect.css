@@ -66,6 +66,8 @@
 
 @supports (appearance: base-select) and selector(::picker(select)) {
   .select .with-option-preview {
+    --option-height: 1.6667em;
+
     appearance: base-select;
     padding-inline-end: 2.25rem;
   }
@@ -83,6 +85,7 @@
 
   .with-option-preview::picker(select) {
     appearance: base-select;
+    block-size: calc(20 * var(--option-height));
     overscroll-behavior: contain;
     scrollbar-color: var(--scrollbar-color) var(--card-bg-color);
     border-color: var(--scrollbar-color);
@@ -92,6 +95,10 @@
   @position-try --ft-select-above {
     position-area: self-block-start span-self-inline-end;
     margin-block-start: 60px;
+  }
+
+  .with-option-preview option {
+    min-block-size: var(--option-height);
   }
 
   .with-option-preview option::checkmark {
