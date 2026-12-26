@@ -202,10 +202,10 @@
 .playlistItemsWrapper {
   overflow-block: auto;
   block-size: 360px;
+  overflow-anchor: none;
 }
 
 .playlistItemsWrapper.isDragging {
-  overflow-anchor: none;
   overflow-block: hidden;
   scrollbar-gutter: stable;
 }
