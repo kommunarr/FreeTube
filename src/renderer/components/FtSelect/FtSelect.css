@@ -64,6 +64,46 @@
   padding-inline-end: 1.5rem;
 }
 
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .select .with-option-preview {
+    appearance: base-select;
+    padding-inline-end: 2.25rem;
+  }
+
+  .selected-option-text {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .with-option-preview::picker-icon {
+    display: none;
+  }
+
+  .with-option-preview::picker(select) {
+    appearance: base-select;
+    max-block-size: 30rem; /* 20 rows at the default option height */
+    overscroll-behavior: contain;
+    scrollbar-color: var(--scrollbar-color) var(--card-bg-color);
+    border-color: var(--scrollbar-color);
+  }
+
+  .option-check {
+    margin-inline-start: auto;
+  }
+
+  .with-option-preview option::checkmark {
+    display: none;
+  }
+
+  .with-option-preview option:hover,
+  .with-option-preview option:focus-visible {
+    background-color: var(--scrollbar-color-hover);
+    color: var(--scrollbar-text-color-hover);
+  }
+}
+
 .select-down-icon {
   position: absolute;
   margin-block-start: 10px;
