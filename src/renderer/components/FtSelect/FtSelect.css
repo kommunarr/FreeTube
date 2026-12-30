@@ -66,8 +66,6 @@
 
 @supports (appearance: base-select) and selector(::picker(select)) {
   .select .with-option-preview {
-    --option-height: 1.6667em;
-
     appearance: base-select;
     padding-inline-end: 2.25rem;
   }
@@ -85,29 +83,24 @@
 
   .with-option-preview::picker(select) {
     appearance: base-select;
-    block-size: calc(20 * var(--option-height));
+    max-block-size: 30rem; /* 20 rows at the default option height */
     overscroll-behavior: contain;
     scrollbar-color: var(--scrollbar-color) var(--card-bg-color);
     border-color: var(--scrollbar-color);
-    position-try-fallbacks: --ft-select-above, flip-inline, --ft-select-above flip-inline;
   }
 
-  @position-try --ft-select-above {
-    position-area: self-block-start span-self-inline-end;
-    margin-block-start: 60px;
-  }
-
-  .with-option-preview option {
-    min-block-size: var(--option-height);
+  .option-check {
+    margin-inline-start: auto;
   }
 
   .with-option-preview option::checkmark {
     display: none;
   }
 
-  .with-option-preview option:focus {
-    background-color: SelectedItem;
-    color: SelectedItemText;
+  .with-option-preview option:hover,
+  .with-option-preview option:focus-visible {
+    background-color: var(--scrollbar-color-hover);
+    color: var(--scrollbar-text-color-hover);
   }
 }
 
